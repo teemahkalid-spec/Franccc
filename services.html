@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Services | 2D VTuber Creation Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* internal CSS for services.html */
+    :root{--blue1:#0d47a1;--blue2:#1976d2;--accent:#ffca28}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Poppins",sans-serif;background:#fbfdff;color:#222}
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:linear-gradient(90deg,var(--blue1),var(--blue2));color:#fff;position:fixed;top:0;left:0;right:0;z-index:1000}
+    .nav-links{display:flex;gap:16px;list-style:none}
+    .container{padding:110px 6% 60px}
+    h1{color:var(--blue1);margin-bottom:10px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+    .card{background:linear-gradient(180deg,#fff,#f6f9ff);padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(13,71,161,0.06);transition:transform .35s}
+    .card:hover{transform:translateY(-8px)}
+    .card h3{color:var(--blue1);margin-bottom:8px}
+    footer{padding:28px 6%;text-align:center;background:linear-gradient(90deg,var(--blue1),var(--blue2));color:#fff;margin-top:40px}
+
+    .fade-in{opacity:0;transform:translateY(20px);transition:all .7s ease}
+    .fade-in.visible{opacity:1;transform:none}
+
+    @media(max-width:720px){.container{padding:90px 4%}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo" style="font-weight:700">VTuber Studio</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section>
+      <h1 class="fade-in">Our Services</h1>
+      <p class="fade-in">We provide end-to-end services to build a full-fledged VTuber persona — from concept to stream-ready rigs.</p>
+
+      <div class="services-grid">
+        <div class="card fade-in">
+          <h3>Character Design 🎨</h3>
+          <p>Unique character creation with multiple concept sketches, color exploration, and final polished artwork.</p>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Live2D Rigging ⚙️</h3>
+          <p>Layer preparation, parameter mapping, physics, and facial rigging so your avatar reacts naturally to voice and motion.</p>
+        </div>
+
+        <div class="card fade-in">
+          <h3>2D Animation 🎬</h3>
+          <p>Short animations, idle loops, and expressive clips you can use for transitions, intros, and social thumbnails.</p>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Illustration & Assets 🖌️</h3>
+          <p>Stream overlays, banners, emotes, and promotional art to keep your channel cohesive and on-brand.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 2D VTuber Creation Studio — Professional creative services for creators</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') }), {threshold:.18});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

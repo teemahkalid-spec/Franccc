@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact | 2D VTuber Creation Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* internal CSS for contact.html */
+    :root{--blue1:#0d47a1;--blue2:#1976d2;--accent:#ffca28}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Poppins",sans-serif;background:#fbfdff;color:#222}
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:linear-gradient(90deg,var(--blue1),var(--blue2));color:#fff;position:fixed;top:0;left:0;right:0;z-index:1000}
+    .container{padding:110px 6% 60px;max-width:900px;margin:0 auto}
+    h1{color:var(--blue1);margin-bottom:12px}
+    p.lead{margin-bottom:22px}
+
+    .contact-form{display:flex;flex-direction:column;gap:12px;background:#fff;padding:22px;border-radius:12px;box-shadow:0 10px 28px rgba(13,71,161,0.05)}
+    input,textarea{padding:12px;border-radius:8px;border:1px solid #d9e2ff;outline:none;transition:box-shadow .25s,border .25s}
+    input:focus,textarea:focus{border-color:var(--blue1);box-shadow:0 6px 20px rgba(13,71,161,0.08)}
+    button{background:var(--blue1);color:#fff;padding:12px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:transform .2s}
+    button:hover{transform:translateY(-4px)}
+
+    .socials{display:flex;gap:12px;justify-content:center;margin-top:18px}
+    .socials a{padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #e6eefc;color:var(--blue1);font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(13,71,161,0.03)}
+
+    footer{padding:20px;text-align:center;background:linear-gradient(90deg,var(--blue1),var(--blue2));color:#fff;margin-top:26px}
+
+    .fade-in{opacity:0;transform:translateY(18px);transition:all .7s}
+    .fade-in.visible{opacity:1;transform:none}
+
+    @media(max-width:720px){.container{padding:90px 4%}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo" style="font-weight:700">VTuber Studio</div>
+    <ul style="display:flex;gap:12px;list-style:none">
+      <li><a href="index.html" style="color:#fff">Home</a></li>
+      <li><a href="about.html" style="color:#fff">About</a></li>
+      <li><a href="services.html" style="color:#fff">Services</a></li>
+      <li><a href="gallery.html" style="color:#fff">Gallery</a></li>
+      <li><a href="contact.html" class="active" style="color:#ffd966">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 class="fade-in">Contact Us</h1>
+    <p class="lead fade-in">Have a project or idea? Tell us about your avatar requirements and we'll create a tailored plan.</p>
+
+    <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <textarea name="message" rows="6" placeholder="Describe your project" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="socials fade-in" style="margin-top:18px">
+      <a href="#" aria-label="Twitter">🐦 Twitter</a>
+      <a href="#" aria-label="Discord">💬 Discord</a>
+      <a href="#" aria-label="Instagram">📷 Instagram</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 2D VTuber Creation Studio — Let's bring your character to life.</p>
+  </footer>
+
+  <script>
+    // fade-in observer
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') }), {threshold:.18});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    // simple form submit (demo)
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      alert(`Thanks ${name}! We'll reach out to ${email} soon. (This is a demo form.)`);
+      form.reset();
+    }
+  </script>
+</body>
+</html>
